@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>habib_001 — Lichess Chess Profile</title>
+
+    <!-- Open Graph Meta Tags (hardcoded for LinkedIn crawler - it won't run JS) -->
+    <meta property="og:title" content="habib_001 — Lichess Chess Profile">
+    <meta property="og:description" content="♟ Bullet 1811 · Blitz 1654 · Rapid 1539 | 6,895 games • 394 hours played">
+    <meta property="og:image" content="https://habib0khouri.github.io/lichess-profile/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="habib_001 — Lichess Chess Profile">
+    <meta name="twitter:description" content="♟ Bullet 1811 · Blitz 1654 · Rapid 1539 | 6,895 games • 394 hours played">
+    <meta name="twitter:image" content="https://habib0khouri.github.io/lichess-profile/og-image.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♟</text></svg>">
+
+    <style>
+        :root {
+            --bg: #F8F3EC;
+            --bg-pattern: rgba(181,136,99,0.04);
+            --card: #FFFFFF;
+            --card-border: #E8DED0;
+            --card-shadow: 0 1px 3px rgba(44,31,20,0.06), 0 8px 24px rgba(44,31,20,0.05);
+            --text: #2C1F14;
+            --text-secondary: #6D5D4E;
+            --text-tertiary: #A69888;
+            --accent: #8B6914;
+            --accent-hover: #A47D1B;
+            --accent-bg: rgba(139,105,20,0.08);
+            --win: #4E8B4A;
+            --loss: #B84C42;
+            --draw: #7E8C96;
+            --board-dark: #B58863;
+            --board-light: #F0D9B5;
+            --divider: #EDE5D8;
+            --rating-card-bg: #FDFBF8;
+            --rating-card-border: #EDE5D8;
+            --rating-card-hover: #F9F4ED;
+            --stat-bg: #FAF6F0;
+            --btn-text: #FFFFFF;
+            --trend-up: #4E8B4A;
+            --trend-down: #B84C42;
+            --skeleton: #EDE5D8;
+            --footer-bg: #FAF6F0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0D0A07;
+                --bg-pattern: rgba(181,136,99,0.02);
+                --card: #18120D;
+                --card-border: #2A2015;
+                --card-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.3);
+                --text: #EDE3D3;
+                --text-secondary: #9A8B7A;
+                --text-tertiary: #5E5346;
+                --accent: #C9A44A;
+                --accent-hover: #D9B85A;
+                --accent-bg: rgba(201,164,74,0.1);
+                --divider: #2A2015;
+                --rating-card-bg: #1E1710;
+                --rating-card-border: #2A2015;
+                --rating-card-hover: #241C14;
+                --stat-bg: #1E1710;
+                --btn-text: #0D0A07;
+                --skeleton: #2A2015;
+                --footer-bg: #14100B;
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(45deg, var(--bg-pattern) 25%, transparent 25%),
+                linear-gradient(-45deg, var(--bg-pattern) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, var(--bg-pattern) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--bg-pattern) 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .container { max-width: 620px; width: 100%; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .board-stripe {
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--board-dark) 0px, var(--board-dark) 38.75px,
+                var(--board-light) 38.75px, var(--board-light) 77.5px
+            );
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 1.5rem 1.25rem;
+        }
+
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--board-dark), var(--board-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .profile-info { flex: 1; min-width: 0; }
+
+        .profile-info h1 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        .profile-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.25rem;
+            vertical-align: middle;
+        }
+        .status-dot.online { background: var(--win); box-shadow: 0 0 6px rgba(78,139,74,0.4); }
+        .status-dot.offline { background: var(--text-tertiary); }
+
+        .section { padding: 0 1.5rem; }
+
+        .section-divider {
+            height: 1px;
+            background: var(--divider);
+            margin: 0 1.5rem;
+        }
+
+        .ratings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .rating-card {
+            background: var(--rating-card-bg);
+            border: 1px solid var(--rating-card-border);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .rating-card:hover {
+            background: var(--rating-card-hover);
+            border-color: var(--accent);
+        }
+
+        .tc-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .tc-icon { margin-right: 0.15rem; }
+
+        .rating-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.75rem;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        .rating-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        .trend {
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 500;
+            font-size: 0.7rem;
+        }
+        .trend.up { color: var(--trend-up); }
+        .trend.down { color: var(--trend-down); }
+
+        .games-count { font-family: 'IBM Plex Mono', monospace; }
+
+        .results-section { padding: 1.25rem 1.5rem; }
+
+        .results-label-row {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .results-bar {
+            display: flex;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            gap: 2px;
+        }
+
+        .bar-segment {
+            transition: width 0.6s ease;
+            min-width: 2px;
+        }
+        .bar-win { background: var(--win); border-radius: 5px 0 0 5px; }
+        .bar-draw { background: var(--draw); }
+        .bar-loss { background: var(--loss); border-radius: 0 5px 5px 0; }
+
+        .results-legend {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+        }
+        .legend-dot.win { background: var(--win); }
+        .legend-dot.draw { background: var(--draw); }
+        .legend-dot.loss { background: var(--loss); }
+
+        .legend-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .legend-pct {
+            color: var(--text-tertiary);
+            margin-left: 0.15rem;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .stat {
+            text-align: center;
+            background: var(--stat-bg);
+            border-radius: 10px;
+            padding: 0.9rem 0.5rem;
+        }
+
+        .stat-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+
+        .challenge-section { padding: 0.5rem 1.5rem 1.25rem; }
+
+        .challenge-btn {
+            display: block;
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--accent);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 10px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .challenge-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .challenge-btn:active { transform: translateY(0); }
+
+        .card-footer {
+            background: var(--footer-bg);
+            border-top: 1px solid var(--divider);
+            padding: 0.75rem 1.5rem;
+            font-size: 0.72rem;
+            color: var(--text-tertiary);
+            text-align: center;
+        }
+
+        .card-footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        .card-footer a:hover { text-decoration: underline; }
+
+        .loading .rating-value,
+        .loading .stat-value,
+        .loading .legend-value {
+            background: var(--skeleton);
+            color: transparent;
+            border-radius: 4px;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 1rem; }
+            .profile-header { padding: 1.25rem 1.25rem 1rem; }
+            .ratings-grid, .stats-row { padding-left: 1.25rem; padding-right: 1.25rem; }
+            .results-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+            .challenge-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+            .section-divider { margin-left: 1.25rem; margin-right: 1.25rem; }
+            .rating-value { font-size: 1.4rem; }
+            .stat-value { font-size: 1.1rem; }
+            .avatar { width: 52px; height: 52px; font-size: 1.6rem; }
+            .profile-info h1 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="board-stripe"></div>
+
+            <div class="profile-header">
+                <div class="avatar">♞</div>
+                <div class="profile-info">
+                    <h1>habib_001</h1>
+                    <div class="profile-meta">
+                        <span id="status"><span class="status-dot offline"></span> Checking…</span>
+                        <span>Since May 2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="ratings-grid">
+                <div class="rating-card">
+                    <div class="tc-label"><span class="tc-icon">⚡</span> Bullet</div>
+                    <div class="rating-value" id="r-bullet">1811</div>
+                    <div class="rating-meta">
+                        <span class="games-count" id="g-bullet">3,469</span>
+                        <span class="trend up" id="t-bullet">▲ 25</span>
+                    </div>
+                </div>
+                <div class="rating-card">
+                    <div class="tc-label"><span class="tc-icon">🔥</span> Blitz</div>
+                    <div class="rating-value" id="r-blitz">1654</div>
+                    <div class="rating-meta">
+                        <span class="games-count" id="g-blitz">2,687</span>
+                        <span class="trend up" id="t-blitz">▲ 38</span>
+                    </div>
+                </div>
+                <div class="rating-card">
+                    <div class="tc-label"><span class="tc-icon">🕐</span> Rapid</div>
+                    <div class="rating-value" id="r-rapid">1539</div>
+                    <div class="rating-meta">
+                        <span class="games-count" id="g-rapid">436</span>
+                        <span class="trend up" id="t-rapid">▲ 17</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="stats-row" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="stat">
+                    <div class="stat-value" id="s-games">6,895</div>
+                    <div class="stat-label">Total Games</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="s-time">394h</div>
+                    <div class="stat-label">Play Time</div>
+                </div>
+            </div>
+
+            <div class="challenge-section">
+                <a href="https://lichess.org/@/habib_001" target="_blank" rel="noopener" class="challenge-btn">
+                    ♟ Challenge me on Lichess
+                </a>
+            </div>
+
+            <div class="card-footer">
+                Live data from <a href="https://lichess.org/api" target="_blank" rel="noopener">Lichess API</a>
+                · Updated <span id="updated">just now</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const USERNAME = 'habib_001';
+
+        function fmt(n) { return n.toLocaleString('en-US'); }
+        function timeAgo(ts) {
+            const diff = Date.now() - ts;
+            const mins = Math.floor(diff / 60000);
+            if (mins < 1) return 'just now';
+            if (mins < 60) return mins + 'm ago';
+            const hrs = Math.floor(mins / 60);
+            if (hrs < 24) return hrs + 'h ago';
+            const days = Math.floor(hrs / 24);
+            return days + 'd ago';
+        }
+
+        function formatHours(seconds) {
+            const h = Math.round(seconds / 3600);
+            return h.toLocaleString('en-US') + 'h';
+        }
+
+        function setTrend(id, prog) {
+            const el = document.getElementById(id);
+            if (prog > 0) {
+                el.textContent = '▲ ' + prog;
+                el.className = 'trend up';
+            } else if (prog < 0) {
+                el.textContent = '▼ ' + Math.abs(prog);
+                el.className = 'trend down';
+            } else {
+                el.textContent = '—';
+                el.className = 'trend';
+            }
+        }
+
+        async function fetchStats() {
+            try {
+                const res = await fetch('https://lichess.org/api/user/' + USERNAME);
+                if (!res.ok) return;
+                const d = await res.json();
+
+                if (d.perfs.bullet) {
+                    document.getElementById('r-bullet').textContent = d.perfs.bullet.rating;
+                    document.getElementById('g-bullet').textContent = fmt(d.perfs.bullet.games);
+                    setTrend('t-bullet', d.perfs.bullet.prog);
+                }
+                if (d.perfs.blitz) {
+                    document.getElementById('r-blitz').textContent = d.perfs.blitz.rating;
+                    document.getElementById('g-blitz').textContent = fmt(d.perfs.blitz.games);
+                    setTrend('t-blitz', d.perfs.blitz.prog);
+                }
+                if (d.perfs.rapid) {
+                    document.getElementById('r-rapid').textContent = d.perfs.rapid.rating;
+                    document.getElementById('g-rapid').textContent = fmt(d.perfs.rapid.games);
+                    setTrend('t-rapid', d.perfs.rapid.prog);
+                }
+
+                document.getElementById('s-games').textContent = fmt(d.count.all);
+                document.getElementById('s-time').textContent = formatHours(d.playTime.total);
+
+                const fiveMin = 5 * 60 * 1000;
+                const statusEl = document.getElementById('status');
+                if (d.online) {
+                    statusEl.innerHTML = '<span class="status-dot online"></span> Online now';
+                } else {
+                    const ago = timeAgo(d.seenAt);
+                    statusEl.innerHTML = '<span class="status-dot offline"></span> Last seen ' + ago;
+                }
+
+                document.getElementById('updated').textContent = 'just now';
+            } catch (e) {
+                document.getElementById('updated').textContent = 'using cached data';
+            }
+        }
+
+        fetchStats();
+    </script>
+</body>
+</html>

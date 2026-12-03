@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200">
+    <title>OG Image</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            width: 1200px;
+            height: 630px;
+            overflow: hidden;
+            font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+            background: #0F0B07;
+            color: #EDE3D3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 1120px;
+            height: 550px;
+            background: #18120D;
+            border: 1px solid #2A2015;
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .board-stripe {
+            height: 8px;
+            flex-shrink: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                #B58863 0px, #B58863 70px,
+                #F0D9B5 70px, #F0D9B5 140px
+            );
+        }
+
+        .content {
+            flex: 1;
+            padding: 40px 48px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #B58863, #F0D9B5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .username {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #9A8B7A;
+            margin-top: 2px;
+        }
+
+        .lichess-badge {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #9A8B7A;
+            background: #2A2015;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lichess-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .ratings-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .rating-card {
+            flex: 1;
+            background: #1E1710;
+            border: 1px solid #2A2015;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .tc-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #9A8B7A;
+            margin-bottom: 10px;
+        }
+
+        .tc-icon { margin-right: 4px; }
+
+        .rating-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #F0E6D6;
+        }
+
+        .rating-games {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8rem;
+            color: #6A5D50;
+            margin-top: 8px;
+        }
+
+        .bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .bottom-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .bottom-stat-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .bottom-stat-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #6A5D50;
+            margin-top: 2px;
+        }
+
+        .wld-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .wld-visual {
+            display: flex;
+            height: 10px;
+            width: 200px;
+            border-radius: 5px;
+            overflow: hidden;
+            gap: 2px;
+        }
+
+        .wld-w { background: #4E8B4A; flex: 48.75; border-radius: 5px 0 0 5px; }
+        .wld-d { background: #7E8C96; flex: 4.15; }
+        .wld-l { background: #B84C42; flex: 47.11; border-radius: 0 5px 5px 0; }
+
+        .wld-labels {
+            display: flex;
+            gap: 14px;
+            font-size: 0.8rem;
+        }
+
+        .wld-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 500;
+        }
+        .wld-label.w { color: #4E8B4A; }
+        .wld-label.d { color: #7E8C96; }
+        .wld-label.l { color: #B84C42; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="board-stripe"></div>
+        <div class="content">
+            <div class="header">
+                <div class="header-left">
+                    <div class="avatar">♞</div>
+                    <div>
+                        <div class="username">habib_001</div>
+                        <div class="subtitle">Lichess Player · Since May 2023</div>
+                    </div>
+                </div>
+                <div class="lichess-badge">
+                    <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M25 1C11.7 1 1 11.7 1 25s10.7 24 24 24 24-10.7 24-24S38.3 1 25 1z" fill="none" stroke="#9A8B7A" stroke-width="2"/>
+                        <path d="M34 15c-2-3-6-5-9-5-5 0-9 4-9 9 0 3 1.5 5.5 4 7l-6 12h22l-6-12c2.5-1.5 4-4 4-7 0-1.5-.3-2.8-1-4z" fill="#9A8B7A"/>
+                    </svg>
+                    lichess.org
+                </div>
+            </div>
+
+            <div class="ratings-row">
+                <div class="rating-card">
+                    <div class="tc-label"><span class="tc-icon">⚡</span> Bullet</div>
+                    <div class="rating-num">1811</div>
+                    <div class="rating-games">3,469 games</div>
+                </div>
+                <div class="rating-card">
+                    <div class="tc-label"><span class="tc-icon">🔥</span> Blitz</div>
+                    <div class="rating-num">1654</div>
+                    <div class="rating-games">2,687 games</div>
+                </div>
+                <div class="rating-card">
+                    <div class="tc-label"><span class="tc-icon">🕐</span> Rapid</div>
+                    <div class="rating-num">1539</div>
+                    <div class="rating-games">436 games</div>
+                </div>
+                <div class="rating-card">
+                    <div class="tc-label"><span class="tc-icon">🧩</span> Puzzle</div>
+                    <div class="rating-num">1560</div>
+                    <div class="rating-games">1,911 solved</div>
+                </div>
+            </div>
+
+            <div class="bottom-row">
+                <div class="bottom-stats">
+                    <div>
+                        <div class="bottom-stat-value">6,895</div>
+                        <div class="bottom-stat-label">Total Games</div>
+                    </div>
+                    <div>
+                        <div class="bottom-stat-value">394h</div>
+                        <div class="bottom-stat-label">Play Time</div>
+                    </div>
+                </div>
+                <div class="wld-bar">
+                    <div class="wld-visual">
+                        <div class="wld-w"></div>
+                        <div class="wld-d"></div>
+                        <div class="wld-l"></div>
+                    </div>
+                    <div class="wld-labels">
+                        <span class="wld-label w">48.7% W</span>
+                        <span class="wld-label d">4.1% D</span>
+                        <span class="wld-label l">47.1% L</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
